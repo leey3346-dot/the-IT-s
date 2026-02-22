@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The IT - Football Team</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-black: #0a0a0a;
+            --secondary-black: #1a1a1a;
+            --accent-gray: #2a2a2a;
+            --neon-green: #00ff88;
+            --neon-blue: #00d4ff;
+            --neon-purple: #ff00ff;
+            --neon-orange: #ff8800;
+            --text-white: #ffffff;
+            --text-gray: #888888;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-black);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--primary-black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-green);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--accent-gray);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 24px;
+            color: var(--primary-black);
+            position: relative;
+            overflow: hidden;
+            animation: pulse 2s infinite;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(0, 255, 136, 0.8); }
+        }
+
+        .team-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--text-white), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-green);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-green);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at center, var(--secondary-black) 0%, var(--primary-black) 100%);
+        }
+
+        .hero-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 48%, rgba(0, 255, 136, 0.03) 50%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(0, 212, 255, 0.03) 50%, transparent 52%);
+            background-size: 60px 60px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .hero-logo-large {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 60px;
+            font-weight: 900;
+            color: var(--primary-black);
+            margin: 0 auto 30px;
+            box-shadow: 0 0 60px rgba(0, 255, 136, 0.6);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 80px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--text-white), var(--neon-green), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero p {
+            font-size: 24px;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: transparent;
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-green);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            color: var(--primary-black);
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 50px;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 60px;
+            font-size: 18px;
+        }
+
+        /* Staff Section */
+        #staff {
+            background: var(--secondary-black);
+        }
+
+        .staff-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .staff-card {
+            background: linear-gradient(135deg, var(--accent-gray), var(--secondary-black));
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            width: 350px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            transition: all 0.3s;
+            overflow: hidden;
+        }
+
+        .staff-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--neon-orange), var(--neon-purple));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 136, 0, 0.2);
+        }
+
+        .staff-image-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            position: relative;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--neon-orange), var(--neon-purple));
+        }
+
+        .staff-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            border: 4px solid var(--secondary-black);
+            background: var(--secondary-black);
+        }
+
+        .staff-role {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            color: var(--neon-orange);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .staff-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-white);
+        }
+
+        .staff-bio {
+            color: var(--text-gray);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Players Section - REDESIGNED */
+        #players {
+            background: var(--primary-black);
+        }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .player-card {
+            background: var(--secondary-black);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .player-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-green);
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.2);
+        }
+
+        /* NEW PLAYER PHOTO AREA - Full width rectangular */
+        .player-photo-container {
+            width: 100%;
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            background: var(--accent-gray);
+        }
+
+        .player-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        .player-card:hover .player-photo {
+            transform: scale(1.05);
+        }
+
+        .player-photo-fallback {
+            width: 100%;
+            height: 100%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            background: linear-gradient(135deg, var(--accent-gray), var(--secondary-black));
+        }
+
+        /* Jersey number overlay on photo */
+        .player-number-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--neon-green);
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            z-index: 2;
+        }
+
+        /* Position badge on photo */
+        .player-position-badge-photo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-black);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            z-index: 2;
+        }
+
+        /* Gradient overlay at bottom of photo */
+        .player-photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, var(--secondary-black));
+            z-index: 1;
+        }
+
+        .player-info {
+            padding: 25px;
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .player-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-white);
+        }
+
+        .player-position {
+            color: var(--neon-green);
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .player-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 1px solid var(--accent-gray);
+        }
+
+        .player-stat {
+            text-align: center;
+        }
+
+        .player-stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .player-stat-label {
+            font-size: 11px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* Training Schedule */
+        #schedule {
+            background: var(--secondary-black);
+        }
+
+        .schedule-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .schedule-card {
+            background: var(--accent-gray);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--neon-green);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .schedule-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
+        }
+
+        .schedule-day {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+        }
+
+        .schedule-time {
+            font-size: 18px;
+            color: var(--text-white);
+            margin-bottom: 5px;
+        }
+
+        .schedule-focus {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Team Stats */
+        #stats {
+            background: var(--primary-black);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--secondary-black), var(--accent-gray));
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            transition: all 0.3s;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-green);
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.2);
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 56px;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Team News */
+        #news {
+            background: var(--secondary-black);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .news-card {
+            background: var(--accent-gray);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .news-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-date {
+            color: var(--neon-green);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .news-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--text-white);
+        }
+
+        .news-excerpt {
+            color: var(--text-gray);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Gallery */
+        #gallery {
+            background: var(--primary-black);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            background: var(--secondary-black);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent-gray), var(--secondary-black));
+            border: 2px dashed var(--accent-gray);
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover .gallery-placeholder {
+            border-color: var(--neon-green);
+            background: linear-gradient(135deg, var(--secondary-black), var(--accent-gray));
+        }
+
+        .gallery-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        .gallery-text {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-caption {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-green);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-black);
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid var(--accent-gray);
+        }
+
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--accent-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .copyright {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .staff-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .staff-card {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .player-photo-container {
+                height: 300px;
+            }
+        }
+
+        /* Animations on Scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container">
+            <div class="logo">IT's</div>
+            <span class="team-name">THE IT's</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#staff">Staff</a></li>
+            <li><a href="#players">Players</a></li>
+            <li><a href="#schedule">Schedule</a></li>
+            <li><a href="#stats">Stats</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-logo-large">IT's</div>
+            <h1>THE IT's</h1>
+            <p>Defining Excellence in Black</p>
+            <a href="#players" class="cta-button">Meet The Team</a>
+        </div>
+    </section>
+
+    <!-- Coaching Staff Section -->
+    <section id="staff">
+        <h2 class="section-title fade-in">Coaching Staff</h2>
+        <p class="section-subtitle fade-in">Leadership & Vision</p>
+
+        <div class="staff-container">
+            <!-- Head Coach -->
+            <div class="staff-card fade-in">
+                <div class="staff-image-container">
+                    <img src="images/tunde.jpeg" alt="Abdul-azeez babatunde" class="staff-image">
+                </div>
+                <div class="staff-role">Head Coach</div>
+                <h3 class="staff-name">Abdul-azeez babatunde</h3>
+                <p class="staff-bio">Leading the team with strategic excellence and tactical innovation.</p>
+            </div>
+
+            <!-- Assistant Coach -->
+            <div class="staff-card fade-in">
+                <div class="staff-image-container">
+                    <img src="images/halmiton.jpeg" alt="Hamilton" class="staff-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-avatar-emoji" style="display: none; position: absolute; top: 4px; left: 4px; right: 4px; bottom: 4px; width: auto; height: auto;">📋</div>
+                </div>
+                <div class="staff-role">Assistant Coach</div>
+                <h3 class="staff-name">Hamilton</h3>
+                <p class="staff-bio">Supporting player development and tactical preparation. Specializes in youth development and training programs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Players Section - REDESIGNED WITH FULL PHOTOS -->
+    <section id="players">
+        <h2 class="section-title fade-in">Team Roster</h2>
+        <p class="section-subtitle fade-in">Meet The Squad</p>
+
+        <div class="players-grid">
+            <!-- Goalkeeper -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/goalkeeper.jpg" alt="Goalkeeper" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">🧤</div>
+                    <div class="player-number-overlay">01</div>
+                    <div class="player-position-badge-photo">GK</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">Vacant</h3>
+                    <p class="player-position">Goalkeeper</p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">2</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Clean Sheets</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">1</div>
+                            <div class="player-stat-label">Saves</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Defender 1 -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/defender1.jpg" alt="Defender 1" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">🛡️</div>
+                    <div class="player-number-overlay">02</div>
+                    <div class="player-position-badge-photo">DEF</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">D</h3>
+                    <p class="player-position">Center Back</p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">1</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Defender 1 -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/defender1.jpg" alt="Defender 1" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">🛡️</div>
+                    <div class="player-number-overlay">04</div>
+                    <div class="player-position-badge-photo">DEF</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">partTime{ANONYMOUS} </h3>
+                    <p class="player-position">Center Back</p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">15</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">2</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">1</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Defender 2 -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/fejiro.jpeg" alt="Defender 2" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">🛡️</div>
+                    <div class="player-number-overlay">05</div>
+                    <div class="player-position-badge-photo">DEF</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">fejiro</h3>
+                    <p class="player-position">Center Back</p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">2</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Defender 3 -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/me.jpeg" alt="Defender 3" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">⚡</div>
+                    <div class="player-number-overlay">02</div>
+                    <div class="player-position-badge-photo">DEF</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">kira</h3>
+                    <p class="player-position">Right Back</p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">3</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Defender 4 -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/defender4.jpg" alt="Defender 4" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">⚡</div>
+                    <div class="player-number-overlay">03</div>
+                    <div class="player-position-badge-photo">DEF</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">Jackboy</h3>
+                    <p class="player-position">Left Back</p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">2</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Midfielder 1 -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/mano.jpeg" alt="Midfielder 1" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">⚙️</div>
+                    <div class="player-number-overlay">06</div>
+                    <div class="player-position-badge-photo">MID</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">MANO</h3>
+                    <p class="player-position">Defensive Mid</p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">3</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">1</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">1</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Midfielder 2 - HENRY -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/henry.jpeg" alt="Henry" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">🎨</div>
+                    <div class="player-number-overlay">08</div>
+                    <div class="player-position-badge-photo">MID</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">Henry</h3>
+                    <p class="player-position">Central Mid</p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">15</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">3</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">5</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Midfielder 3 -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/great.jpeg" alt="Midfielder 3" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">⭐</div>
+                    <div class="player-number-overlay">10</div>
+                    <div class="player-position-badge-photo">MID</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">Great</h3>
+                    <p class="player-position">Attacking Mid {CAP}</p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">4</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">1</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">2</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Midfielder 3 -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                  
+                    <div class="player-photo-fallback">⭐</div>
+                    <div class="player-number-overlay">10</div>
+                    <div class="player-position-badge-photo">CAM</div>
+                    <div class="gallery-icon"><video width="100%" controls autoplay muted><source src="images/oblack.mp4.mp4" type="video/mp4"></video></div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">O,BLACK</h3>
+                    <p class="player-position">Attacking Mid </p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">3</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">1</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">1</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Forward 1 -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/forward1.jpg" alt="Forward 1" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">🚀</div>
+                    <div class="player-number-overlay">07</div>
+                    <div class="player-position-badge-photo">FWD</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">John Jack</h3>
+                    <p class="player-position">Right Wing</p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">4</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">2</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">1</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forward 2 -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/darknight.jpeg" alt="Forward 2" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">🎯</div>
+                    <div class="player-number-overlay">09</div>
+                    <div class="player-position-badge-photo">FWD</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">Dark Knight</h3>
+                    <p class="player-position">Striker</p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">4</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">1</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">2</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forward 3 -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/forward3.jpg" alt="Forward 3" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">💨</div>
+                    <div class="player-number-overlay">11</div>
+                    <div class="player-position-badge-photo">FWD</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">Majesty</h3>
+                    <p class="player-position">Left Wing</p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">4</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Forward 3 -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/forward3.jpg" alt="Forward 3" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">💨</div>
+                    <div class="player-number-overlay">11</div>
+                    <div class="player-position-badge-photo">FWD</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">kevmiles</h3>
+                    <p class="player-position">Left Wing</p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Substitute -->
+            <div class="player-card fade-in">
+                <div class="player-photo-container">
+                    <img src="images/substitute.jpg" alt="Substitute" class="player-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="player-photo-fallback">🔋</div>
+                    <div class="player-number-overlay">12</div>
+                    <div class="player-position-badge-photo">SUB</div>
+                    <div class="player-photo-overlay"></div>
+                </div>
+                <div class="player-info">
+                    <h3 class="player-name">Terry</h3>
+                    <p class="player-position"></p>
+                    <div class="player-stats">
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Apps</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Goals</div>
+                        </div>
+                        <div class="player-stat">
+                            <div class="player-stat-value">0</div>
+                            <div class="player-stat-label">Assists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Schedule -->
+    <section id="schedule">
+        <h2 class="section-title fade-in">Training Schedule</h2>
+        <div class="schedule-container">
+            <div class="schedule-card fade-in">
+                <div class="schedule-day">Tuesday</div>
+                <div class="schedule-time">3:00 - 6:00</div>
+                <div class="schedule-focus">Exercises & Conditioning</div>
+            </div>
+            <div class="schedule-card fade-in">
+                <div class="schedule-day">Wednesday</div>
+                <div class="schedule-time">3:00 - 5:00</div>
+                <div class="schedule-focus">Focus: Tactical Training & Team Play</div>
+            </div>
+            <div class="schedule-card fade-in">
+                <div class="schedule-day">Thursday</div>
+                <div class="schedule-time">7:00 - 11:00</div>
+                <div class="schedule-focus">Focus: Strength Training</div>
+            </div>
+            <div class="schedule-card fade-in">
+                <div class="schedule-day">Friday</div>
+                <div class="schedule-time">7:00 - 11:00</div>
+                <div class="schedule-focus">Focus: Match Simulation & Scrimmage</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Stats -->
+    <section id="stats">
+        <h2 class="section-title fade-in">Team Statistics</h2>
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Matches Played</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Wins</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">2</div>
+                <div class="stat-label">Draws</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">2</div>
+                <div class="stat-label">Losses</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Goals Scored</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">19</div>
+                <div class="stat-label">Goals Conceded</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">0%</div>
+                <div class="stat-label">Win Rate</div>
+            </div>
+            <div class="stat-card fade-in">
+                <div class="stat-number">OUT</div>
+                <div class="stat-label">League Position</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team News -->
+    <section id="news">
+        <h2 class="section-title fade-in">Team News</h2>
+        <div class="news-grid">
+            <article class="news-card fade-in">
+                <div class="news-image">⚽</div>
+                <div class="news-content">
+                    <div class="news-date">February 19, 2026</div>
+                    <h3 class="news-title">MATCH SUMMARY!</h3>
+                    <p class="news-excerpt">We started the game strongly, dominating the first half with good ball movement and creating several clear chances. However, we lacked efficiency in front of goal and failed to convert our opportunities.</p>
+                </div>
+            </article>
+            <article class="news-card fade-in">
+                <div class="news-image">🏃</div>
+                <div class="news-content">
+                    <div class="news-date">February 19, 2026</div>
+                    <h3 class="news-title">Training UPDATE</h3>
+                    <p class="news-excerpt">Effective immediately, team training is suspended until next semester. This decision is final. Players are expected to maintain peak fitness levels independently during this period.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery">
+        <h2 class="section-title fade-in">Team Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <div class="gallery-placeholder">
+                    <div class="gallery-icon"><video width="100%" controls autoplay muted><source src="images/journey.mp4.mp4" type="video/mp4"></video></div>
+                    <div class="gallery-text">Team Photo</div>
+                </div>
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">Squad Photo 2026</div>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="gallery-placeholder">
+                    <div class="gallery-icon"><video width="100%" controls autoplay muted><source src="images/intro.mp4.mp4" type="video/mp4"></video></div>
+                    <div class="gallery-text">Match Action</div>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <div class="gallery-placeholder">
+                    <div class="gallery-icon"><video width="100%" controls autoplay muted><source src="images/moments.mp4.mp4" type="video/mp4"></video></div>
+                    <div class="gallery-text">Training Session</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">THE IT</div>
+        <div class="social-links">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="https://wa.me/qr/5OJPZFF6YVNKL1" aria-label="Whatsapp">https://wa.me/</a>
+            <a href="#" aria-label="Tiktok">▶</a>
+        </div>
+        <p class="copyright">© 2026 The IT Football Team. All rights reserved. | Defining Excellence in Black</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Add parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Dynamic stat counter animation
+        const animateStats = () => {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = stat.textContent;
+                const isPercentage = target.includes('%');
+                const isText = isNaN(parseInt(target));
+
+                if (isText) return;
+
+                const numericValue = parseInt(target);
+                let current = 0;
+                const increment = numericValue / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= numericValue) {
+                        stat.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        if (isPercentage) stat.textContent = Math.floor(current) + '%';
+                        else stat.textContent = Math.floor(current);
+                    }
+                }, 30);
+            });
+        };
+
+        // Trigger stats animation when section is visible
+        const statsSection = document.querySelector('#stats');
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        statsObserver.observe(statsSection);
+    </script>
+
+</body>
+</html>
